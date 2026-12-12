@@ -123,7 +123,7 @@ export function Footer() {
         <div className="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 text-[1rem] text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p>© {new Date().getFullYear()} {org.name}</p>
-            <p className="mt-1 text-white/50">Photos: Pexels, until the foundation’s own arrive.</p>
+            <p className="mt-1 text-white/50">Photos: Unconditional Love Foundation and Pexels.</p>
             <a
               href="https://altra.tanzaniareach.com/"
               target="_blank"

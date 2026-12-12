@@ -69,7 +69,7 @@ export type SiteConfig = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Defaults. The photos are Pexels stand-ins and are labelled as such. */
+/* Defaults. Foundation photography and illustrative Pexels photos. */
 /* ------------------------------------------------------------------ */
 
 export const px = (id: number, w: number, h: number) =>
@@ -105,8 +105,8 @@ export const IMAGE_SLOTS: {
     group: "Statement",
     hint: "Tiny pill inside the opening line.",
     aspect: "5 / 3",
-    defaultSrc: px(15538228, 500, 300),
-    defaultAlt: "Two smiling boys embracing outdoors.",
+    defaultSrc: "/images/ulf-community.webp",
+    defaultAlt: "A smiling man in red holding a child among a group of children.",
   },
   {
     key: "pillB",
@@ -208,6 +208,13 @@ export const IMAGE_SLOTS: {
 ];
 
 export const DEFAULT_GALLERY: GalleryItem[] = [
+  {
+    id: "ulf-community",
+    src: "/images/ulf-community-slide.webp",
+    alt: "Children and a smiling man in red sitting together on outdoor steps.",
+    title: "Our community",
+    caption: "Unconditional Love Foundation · Tanzania",
+  },
   {
     id: "moments-1",
     src: px(28100858, 2000, 1300),

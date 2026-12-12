@@ -1,4 +1,3 @@
-import ulfLogo from "@/assets/ulf-logo.jpg";
 import altrawareLogo from "@/assets/altraware-logo.jpg";
 
 type LogoProps = {
@@ -20,7 +19,7 @@ export function LogoMark({ size = 56, tone = "color", className = "" }: LogoProp
       } ${className}`}
     >
       <img
-        src={ulfLogo}
+        src="/images/ulf-logo.jpg"
         alt="Unconditional Love Foundation, Born2SaveLife"
         width={size}
         height={size}

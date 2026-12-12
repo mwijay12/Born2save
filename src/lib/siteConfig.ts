@@ -75,8 +75,7 @@ export type SiteConfig = {
 export const px = (id: number, w: number, h: number) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`;
 
-export const DEFAULT_FAVICON =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230b2e8a'/%3E%3Cpath d='M16 24C9 19.5 7.5 15.5 7.5 12.6 7.5 10 9.4 8.2 11.7 8.2c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.3 0 4.2 1.8 4.2 4.4C24.5 15.5 23 19.5 16 24z' fill='%23e0372f'/%3E%3C/svg%3E";
+export const DEFAULT_FAVICON = "/favicon.png";
 
 export const IMAGE_SLOTS: {
   key: ImageKey;
@@ -200,10 +199,10 @@ export const IMAGE_SLOTS: {
     key: "social",
     label: "Social share card",
     group: "Brand and sharing",
-    hint: "Used when the link is shared on WhatsApp, Facebook or X. 1200 × 630 is ideal.",
+    hint: "Local preview only. Replace public/images/born2savelife.jpg (1200 × 630) and redeploy to change link previews.",
     aspect: "1200 / 630",
-    defaultSrc: px(9823013, 1200, 630),
-    defaultAlt: "Children smiling in a doorway.",
+    defaultSrc: "/images/born2savelife.jpg",
+    defaultAlt: "Unconditional Love Foundation badge and motto: Love without conditions. Born2SaveLife Tanzania.",
     wide: true,
   },
 ];

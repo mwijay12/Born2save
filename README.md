@@ -1,166 +1,96 @@
-# Unconditional Love Foundation — website and content studio
+<p align="center">
+  <a href="https://unconditional-love-foundation.vercel.app/">
+    <img src="public/images/born2savelife.jpg" width="820" alt="Unconditional Love Foundation · Born2SaveLife Tanzania · Love without conditions." />
+  </a>
+</p>
 
-The public site for **Unconditional Love Foundation** (*Born2SaveLife*), plus a private content
-studio for changing every photograph, keeping donor records, and producing branded PDFs.
+<p align="center">
+  <a href="https://unconditional-love-foundation.vercel.app/"><strong>Visit the foundation</strong></a> &nbsp; · &nbsp;
+  <a href="docs/DESIGN-RATIONALE.md">Design story</a> &nbsp; · &nbsp;
+  <a href="docs/OPERATIONS.md">Studio guide</a> &nbsp; · &nbsp;
+  <a href="server/README.md">Email setup</a>
+</p>
 
-- Public site: one page, written for phones first, with a WhatsApp-first contact flow.
-- Studio: `/#/admin` — images (hero to favicon), the moments gallery, donors and PDFs, organisation
-  details, and the mail/Firebase settings.
-- Server: one endpoint, `server/send-donor-pack.mjs`, which emails a PDF with Nodemailer.
+# Unconditional Love Foundation
 
-Read the reasoning before changing colours or copy: [`docs/DESIGN-RATIONALE.md`](docs/DESIGN-RATIONALE.md),
-also published at `/DESIGN-RATIONALE.md`. The same explanation is inside the studio, under **Why this way**.
-Day-to-day use of the studio and donor records: [`docs/OPERATIONS.md`](docs/OPERATIONS.md), published at `/OPERATIONS.md`.
+**Born2SaveLife** is the home of a Tanzanian foundation supporting orphans, widows, elders and young people. The site introduces its work in community care, education and health, then lets visitors start a conversation on WhatsApp.
+
+| Experience | What's inside |
+| :--- | :--- |
+| **Public site** · `/` | A photographic story with a WebGL lens, swipeable gallery, light and dark themes, and a reduced-motion mode. |
+| **Content studio** · `/#/admin` | Preview photos, manage local donor records and prepare branded PDF packs. Loaded separately from the public page. |
+| **Donor mail** · `/api/send-donor-pack` | Optional Node.js function that sends a PDF using Nodemailer and your SMTP provider. |
+
+> [!IMPORTANT]
+> The studio is **not authenticated**. Its notice is not a login. Edits and donor records live in the current browser, not a shared database. Use sample records until authentication and appropriate data protection are in place. Keep exports private.
+
+## Run locally
+
+Use Node.js **22.12+** and npm. No credentials are needed to view the site.
+
+```sh
+npm ci
+npm run dev          # http://localhost:5173
+```
+
+```sh
+npx tsc --noEmit     # check TypeScript
+npm run build        # generate dist/ including robots.txt and sitemap.xml
+npm run check:seo    # verify the built page, card, image links and structured data
+npm run preview      # serve the production build locally
+```
+
+The Vite server does not run the mail function. For local email testing, follow the [SMTP setup](server/README.md) and run `node server/send-donor-pack.mjs` separately.
+
+## Publish a photograph
+
+1. Confirm permission to publish, especially for children. Remove location metadata and use a descriptive filename such as `school-supplies.webp`.
+2. Preview the crop in **Studio → Site photos**. To publish, put the optimised file in `public/images/` and set the corresponding `defaultSrc` in [`IMAGE_SLOTS`](src/lib/siteConfig.ts) to `/images/school-supplies.webp`. For a gallery slide, edit `DEFAULT_GALLERY` instead.
+3. Write alt text describing the visible scene. Update the focal point and caption where relevant. Rebuild and deploy. Check the result in a fresh browser profile.
+
+The current Pexels photos are illustrative, not a record of the foundation's events. First-party photos give the team control over availability, permissions and image URLs. The build generates the image sitemap and no-JavaScript gallery from the same public defaults. Studio uploads alone **do not** change Google results or social previews.
+
+## Search & sharing
+
+| Resource | Purpose |
+| :--- | :--- |
+| [`index.html`](index.html) | Page title, description, canonical link, NGO structured data, Open Graph and X metadata. |
+| [`seo.ts`](seo.ts) | Builds absolute URLs, the hero preload, a no-script photo gallery, crawl rules and image sitemap. |
+| [Sharing card](public/images/born2savelife.jpg) | 1200 × 630 JPEG with the official badge, designed for WhatsApp, Facebook, LinkedIn and X. |
+| [Logo](public/images/ulf-logo.jpg) · [Favicon](public/favicon.png) | Public brand assets with stable URLs. |
+
+### Launch checklist
+
+- [ ] **Deploy** the complete `dist/` directory. Vercel uses `npm run build` and serves the mail function separately. Preview builds use `noindex` when `VERCEL_ENV=preview`.
+- [ ] **Confirm the domain.** The default is `https://unconditional-love-foundation.vercel.app`. For a custom domain, set `SITE_URL` to its HTTPS origin, redirect alternate hosts, update `ALLOWED_ORIGIN` and rebuild.
+- [ ] **Check public access.** Open `/robots.txt`, `/sitemap.xml` and `/images/born2savelife.jpg` without signing in. Confirm the image URLs work on a phone.
+- [ ] **Google:** verify the production property in [Search Console](https://search.google.com/search-console), submit `sitemap.xml`, then inspect `/` and request indexing. Monitor **Performance → Search type → Image**. A sitemap helps discovery; Google decides what to index.
+- [ ] **WhatsApp and social:** paste the production URL into a new chat. Check the title and image before sending. Use the [Sharing Debugger](https://developers.facebook.com/tools/debug/) and [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to inspect cached links. When replacing the card, use a new filename and update the `social` slot and this README.
+- [ ] **Performance:** run [PageSpeed Insights](https://pagespeed.web.dev/) on mobile and desktop. Aim for LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile. These are targets, not measured scores.
+
+### Performance notes
+
+The homepage preloads its lead photo, serves local variable fonts and waits until the gallery approaches the viewport before loading its WebGL textures. Touch and reduced-motion visitors skip the opening curtain. The admin and PDF code load only when someone opens the studio.
+
+## Configuration & maintenance
+
+Copy only the settings you need from [`.env.example`](.env.example). Keep secrets out of Git and never prefix SMTP credentials with `VITE_`.
+
+| Setting | Where to use it |
+| :--- | :--- |
+| `SITE_URL` | Build environment. Optional override for the canonical origin. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Server only. Use an app password where required. |
+| `MAIL_FROM`, `REPLY_TO` | Verified sender and optional reply address. |
+| `ADMIN_TOKEN`, `ALLOWED_ORIGIN` | Protect the mail endpoint before enabling it. Configure the matching token in **Studio → Integrations** on a trusted device. CORS is not authentication. |
+
+- **Page and animation:** [`src/App.tsx`](src/App.tsx) · [`sections`](src/sections) · [`components`](src/components) · [`theme`](src/index.css)
+- **Public content:** [`siteConfig.ts`](src/lib/siteConfig.ts) · [`content.ts`](src/lib/content.ts) · [`metadata`](index.html)
+- **Studio:** [`admin`](src/admin) · [`donors.ts`](src/lib/donors.ts) · [`PDF design`](src/lib/pdf.ts) · [`PDF writer`](src/lib/pdfEngine.ts)
+- **Email:** [`Vercel handler`](api/send-donor-pack.mjs) · [`Node server`](server/send-donor-pack.mjs)
 
 ---
 
-## Run it
-
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # dist/index.html, the single-file public page
-npm run preview    # serve the built page
-```
-
-Requirements: Node 18 or newer.
-
-The mail endpoint is separate:
-
-```bash
-node server/send-donor-pack.mjs   # http://localhost:8787/api/send-donor-pack
-```
-
-See [`server/README.md`](server/README.md) for SMTP providers and variables.
-
----
-
-## Push to GitHub
-
-The project is already a git repository with an initial commit on branch `main`. To publish it you
-need **one GitHub repository and a way to authenticate**. Nothing else.
-
-1. Create an empty repository at <https://github.com/new> (private is fine). Suggested name:
-   `unconditional-love-foundation`. Do **not** add a README, `.gitignore` or licence on GitHub.
-2. Copy the repository URL, for example `https://github.com/YOUR-ACCOUNT/unconditional-love-foundation.git`.
-3. From the project folder:
-
-```bash
-git remote add origin https://github.com/YOUR-ACCOUNT/unconditional-love-foundation.git
-git branch -M main
-git push -u origin main
-```
-
-Authentication options:
-
-- **GitHub CLI (easiest):** `gh auth login`, then `gh repo create --source=. --private --push`.
-- **HTTPS:** GitHub no longer accepts an account password. Create a fine-grained personal access
-  token with *Contents: read and write* on that repository and paste it when git asks for a password.
-- **SSH:** add your public key under GitHub → Settings → SSH and GPG keys, then use the `git@github.com:...` URL.
-
-What to send me if you want me to do the push: **the repository URL**, and either a token with write
-access to that one repository or confirmation that the GitHub CLI is authenticated on the machine
-where the push will run. Never paste a token into the website itself; use it only in the terminal.
-
-What is **not** committed: `node_modules/`, `dist/`, `.env` files, `.vercel/`. Secrets do not belong
-in git.
-
----
-
-## Deploy to Vercel
-
-Vercel builds this project without any special configuration; `vercel.json` is included.
-
-### 1. Import the repository
-
-- <https://vercel.com/new> → **Import Git Repository** → choose the repo.
-- Framework preset: **Vite** (detected automatically).
-- Build command: `npm run build`. Output directory: `dist`.
-- Root directory: the repository root.
-
-### 2. Add environment variables
-
-Project → **Settings** → **Environment Variables** (Production and Preview):
-
-| Variable | Required | Example | Purpose |
-| --- | --- | --- | --- |
-| `SMTP_HOST` | yes | `smtp.zoho.com` | Mail server |
-| `SMTP_PORT` | yes | `587` | 587 (TLS) or 465 (SSL) |
-| `SMTP_SECURE` | no | `false` | `true` only for port 465 |
-| `SMTP_USER` | yes | `hello@yourdomain.org` | SMTP login |
-| `SMTP_PASS` | yes | app password | Never the mailbox password |
-| `MAIL_FROM` | yes | `Unconditional Love Foundation <hello@yourdomain.org>` | Visible sender |
-| `REPLY_TO` | no | `hello@yourdomain.org` | Replies land here |
-| `ADMIN_TOKEN` | strongly recommended | long random string | Stops strangers using the mail endpoint |
-| `ALLOWED_ORIGIN` | recommended | `https://your-project.vercel.app` | Restricts CORS |
-
-The endpoint will be live at:
-
-```
-https://your-project.vercel.app/api/send-donor-pack
-```
-
-### 3. Connect the studio to it
-
-Open `/#/admin` → **Integrations** → paste that endpoint and the same `ADMIN_TOKEN` → **Save**, then
-**Check connection**. Send a test pack from **Donors & PDFs**. The donor is marked *thanked* only
-after a successful send.
-
-### 4. Domain
-
-Vercel → Project → **Settings** → **Domains** → add the domain the foundation owns and follow the DNS
-instructions (an `A` record for the apex, `CNAME` for `www`). Update `ALLOWED_ORIGIN`, the canonical URL
-and the `og:image` in `index.html` once the final domain is known.
-
-### Notes
-
-- The whole public page is a single `dist/index.html`; the studio and the PDF writer load only when
-  `/#/admin` is opened.
-- `/api/*` is a Node function, not part of the static build.
-- A deploy preview is a real address. Treat it as public: do not publish a link with real donor data
-  until Firebase Auth is in place.
-
----
-
-## Project layout
-
-```
-index.html               SEO metadata, JSON-LD, fonts, first-paint theme script
-src/App.tsx              Public page, section order, curved transitions, studio routing
-src/sections/            Hero, Statement, Marquee, About, Focus, Moments, Belief, Contact, Footer
-src/components/          Lens (WebGL), cursor, side scrollbar, wave, logo, buttons, text effects
-src/lib/siteConfig.ts    Every editable image, organisation field and integration setting
-src/lib/donors.ts        Donor records and totals
-src/lib/pdfEngine.ts     A small PDF writer (no large library on the public page)
-src/lib/pdf.ts           The one-page donor record / partnership pack design
-src/admin/               Content studio: images, gallery, donors, settings, integrations, guide
-server/                  Nodemailer endpoint, deployable as-is
-api/                     Vercel entry point for that endpoint
-docs/                    Design rationale and operations guide
-```
-
-## What is stored where
-
-- **Public site:** static HTML/CSS/JS. Photographs that are not replaced in the studio come from Pexels.
-- **Studio edits:** `localStorage` in the browser (`ulf.site.v2`, `ulf.donors.v1`). Export the JSON from
-  the studio footer before changing devices.
-- **Outgoing mail:** the browser sends the PDF to your endpoint; the endpoint sends it with your SMTP
-  account. No third-party image or analytics service is loaded.
-
-## Before going live — the honest list
-
-- [ ] Replace the Pexels stand-ins with the foundation's own photographs (Studio → Site photos).
-- [ ] Add the real email, address, registration number and bank/paybill if they should appear.
-- [ ] Connect Firebase Auth before sharing the studio link; the current gate is a notice, not security.
-- [ ] Move donors and images to Firestore so the team shares one source of truth.
-- [ ] Set `ADMIN_TOKEN` and `ALLOWED_ORIGIN` on Vercel.
-- [ ] Add the real domain, canonical URL and social image.
-- [ ] Add a privacy note once a form or analytics is added. The contact form opens WhatsApp, so nothing
-      is stored on a server today.
-- [ ] Confirm the "English, Swahili" claim in the JSON-LD contact point is accurate.
-
-## Licence and credits
-
-Built and engineered by **Altraware Technology Ltd** (**David Erick Mwijage & Clemence W. N'gunda** — <https://altra.tanzaniareach.com/>) for **Unconditional Love Foundation** (*Born2SaveLife*).
-
-Photography currently comes from Pexels and is credited in the footer until the foundation supplies its own. The PDF writer is original code in this repository.
+<p align="center">
+  Built for <strong>Unconditional Love Foundation</strong> by <a href="https://altra.tanzaniareach.com/">Altraware Technology Ltd</a><br />
+  David Erick Mwijage &amp; Clemence W. N'gunda
+</p>

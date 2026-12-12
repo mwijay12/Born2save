@@ -14,7 +14,9 @@ Open `https://your-domain/#/admin` (or `/#/admin` locally). Choose **Open the st
    somewhere safe.
 4. Set **alt text** describing the photo for someone who cannot see it, and a **focal point** if faces
    are being cropped.
-5. Open the public site in another tab. The change is already there.
+5. Preview the change in another tab in the same browser profile. The social card is a studio preview only.
+
+**To publish:** Add the file under `public/images/`, update its default in `src/lib/siteConfig.ts`, then rebuild and deploy. WhatsApp and Google cannot see browser storage. See the README for the publishing checklist.
 
 Photo guidance:
 

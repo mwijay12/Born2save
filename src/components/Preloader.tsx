@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { gsap, SplitText } from "@/lib/gsap";
-import { REDUCED } from "@/lib/env";
 import { imageOf, siteStore } from "@/lib/siteConfig";
 import { LogoMark } from "./Logo";
 
@@ -38,7 +37,7 @@ export function Preloader({ onReveal, onDone }: Props) {
     let alive = true;
     const assets = Promise.race([
       Promise.all([document.fonts.ready, loadImage(imageOf(siteStore.snapshot(), "hero").src)]),
-      new Promise((r) => setTimeout(r, 7000)),
+      new Promise((r) => setTimeout(r, 1000)),
     ]);
 
     const ctx = gsap.context(() => {
@@ -47,19 +46,9 @@ export function Preloader({ onReveal, onDone }: Props) {
         if (counter.current) counter.current.textContent = String(Math.round(count.v));
       };
 
-      if (REDUCED) {
-        gsap.set([badge.current, name.current, sub.current], { autoAlpha: 1 });
-        assets.then(() => {
-          if (!alive) return;
-          onReveal();
-          gsap.to(root.current, { autoAlpha: 0, duration: 0.5, onComplete: onDone });
-        });
-        return;
-      }
-
       const split = SplitText.create(name.current!, { type: "lines,chars", mask: "lines" });
 
-      const intro = gsap.timeline();
+      const intro = gsap.timeline().timeScale(2.6);
       intro
         .fromTo(ecg.current, { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.7, ease: "power1.inOut" }, 0.1)
         .from(badge.current, { scale: 0.55, autoAlpha: 0, duration: 1, ease: "back.out(1.7)" }, 0.55)
@@ -68,7 +57,7 @@ export function Preloader({ onReveal, onDone }: Props) {
         .from(foot.current, { autoAlpha: 0, duration: 0.6 }, 0.4)
         .to(count, { v: 86, duration: 2.1, ease: "power2.out", onUpdate: paint }, 0);
 
-      const exit = gsap.timeline({ paused: true, onComplete: onDone });
+      const exit = gsap.timeline({ paused: true, onComplete: onDone }).timeScale(3);
       exit
         .to(count, { v: 100, duration: 0.45, ease: "power1.out", onUpdate: paint })
         .to(

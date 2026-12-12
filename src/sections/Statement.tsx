@@ -4,22 +4,18 @@ import { REDUCED } from "@/lib/env";
 import { useSiteConfig, imageOf, type SiteImage } from "@/lib/siteConfig";
 import { Button } from "@/components/Button";
 
-type Token = string | SiteImage;
-
+type Phrase = { photo?: SiteImage; words: string };
 
 /** The statement of purpose. Each word darkens as you scroll through it, like reading by lamplight. */
 export function Statement() {
   const root = useRef<HTMLElement>(null);
   const text = useRef<HTMLParagraphElement>(null);
   const config = useSiteConfig();
-  const TOKENS: Token[] = [
-    "We are a Tanzanian foundation for people facing hard times.",
-    imageOf(config, "pillA"),
-    "We care for orphans, widows and elders,",
-    imageOf(config, "pillB"),
-    "and open doors for young people.",
-    imageOf(config, "pillC"),
-    "Love is where we start.",
+  const phrases: Phrase[] = [
+    { words: "We are a Tanzanian foundation for people facing hard times." },
+    { photo: imageOf(config, "pillA"), words: "We care for orphans, widows and elders," },
+    { photo: imageOf(config, "pillB"), words: "and open doors for young people." },
+    { photo: imageOf(config, "pillC"), words: "Love is where we start." },
   ];
 
   useEffect(() => {
@@ -44,29 +40,33 @@ export function Statement() {
       <div className="mx-auto max-w-[1400px]">
         <p
           ref={text}
-          className="font-display max-w-[22ch] text-[clamp(2.35rem,7vw,7.2rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-balance text-ink md:max-w-[21ch]"
+          className="font-display max-w-[22ch] text-[clamp(1.9rem,6.5vw,6.5rem)] leading-[1.08] font-semibold tracking-[-0.015em] [word-spacing:0.055em] text-pretty text-ink md:max-w-[21ch]"
         >
-          {TOKENS.map((t, i) =>
-            typeof t === "string" ? (
-              <Fragment key={i}>
-                {t.split(" ").map((w, j) => (
-                  <Fragment key={j}>
-                    <span className="sw inline-block">{w}</span>{" "}
+          {phrases.map(({ photo, words }) => {
+            const [first, ...rest] = words.split(" ");
+            return (
+              <Fragment key={words}>
+                {/* Keep each photo and its first word on the same line. */}
+                <span className="inline-block whitespace-nowrap">
+                  {photo && (
+                    <img
+                      className="sw sw-pill mr-[0.22em] inline-block h-[0.74em] w-[1.5em] rounded-full object-cover align-baseline"
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="sw">{first}</span>
+                </span>
+                {rest.map((word, index) => (
+                  <Fragment key={index}>
+                    {" "}<span className="sw">{word}</span>
                   </Fragment>
-                ))}
+                ))}{" "}
               </Fragment>
-            ) : (
-              <Fragment key={i}>
-                <img
-                  className="sw sw-pill mx-[0.08em] inline-block h-[0.74em] w-[1.5em] rounded-full object-cover align-baseline"
-                  src={t.src}
-                  alt={t.alt}
-                  loading="lazy"
-                  aria-hidden="true"
-                />{" "}
-              </Fragment>
-            )
-          )}
+            );
+          })}
         </p>
         <div className="mt-14 md:mt-24">
           <Button

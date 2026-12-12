@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Theme tokens. Utilities read these through @theme inline, so the     */
+/* whole page re-colours when <html data-theme> changes. The night      */
+/* bands (hero, gallery, footer) are literals on purpose: they stay     */
+/* dark in both themes.                                                 */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: #f4f6fb;
+  --fg: #06112c;
+  --card: #ffffff;
+  --nav: rgba(255, 255, 255, 0.86);
+  --line: rgba(6, 17, 44, 0.14);
+  --grain-opacity: 0.055;
+}
+:root[data-theme="dark"] {
+  --bg: #050d21;
+  --fg: #eef2fb;
+  --card: #0c1730;
+  --nav: rgba(8, 17, 38, 0.86);
+  --line: rgba(255, 255, 255, 0.16);
+  --grain-opacity: 0.04;
+}
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --color-paper: var(--bg);
+  --color-ink: var(--fg);
+  --color-mist: var(--card);
+  --color-night: #06112c;
+  --color-ulf: #0b2e8a;
+  --color-ulf-deep: #071c57;
+  --color-signal: #e0372f;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 94%;
+  font-optical-sizing: auto;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 120;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: #fff;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Smooth scroll (Lenis)                                               */
+/* ------------------------------------------------------------------ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/* Grain: three flat sections only, sitting behind their content, so    */
+/* photographs are never touched by it.                                 */
+/* ------------------------------------------------------------------ */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.grain-section {
+  position: relative;
+}
+.grain-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  background-size: 160px 160px;
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+.grain-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reveal primitives                                                   */
+/* ------------------------------------------------------------------ */
+.mask-text {
+  visibility: hidden;
+}
+.hero-fade {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons: the fill sweeps in from the pointer, the arrow rides out,   */
+/* and a hairline of light sits on the top edge.                        */
+/* ------------------------------------------------------------------ */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0 1.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1.02rem;
+  letter-spacing: -0.005em;
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition:
+    color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  left: var(--bx, 50%);
+  top: var(--by, 100%);
+  width: 300%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+.btn-arrow {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 24px -14px rgba(6, 17, 44, 0.55);
+  }
+  .btn:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(5px);
+  }
+}
+.btn:focus-visible::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+.btn-solid { background: var(--color-ulf); color: #fff; --fill: var(--color-signal); }
+.btn-red { background: var(--color-signal); color: #fff; --fill: #fff; }
+.btn-light { background: #fff; color: #06112c; --fill: var(--color-signal); }
+.btn-ghost { border-color: rgba(255, 255, 255, 0.5); color: #fff; --fill: #fff; box-shadow: none; }
+.btn-outline {
+  border-color: color-mix(in oklab, var(--fg) 26%, transparent);
+  color: var(--fg);
+  --fill: var(--fg);
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .btn-red:hover { color: var(--color-ink); }
+  .btn-light:hover { color: #fff; }
+  .btn-ghost:hover { color: #06112c; border-color: #fff; }
+  .btn-outline:hover { color: var(--bg); border-color: var(--fg); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Form fields: state is shown while you type, not after you submit     */
+/* ------------------------------------------------------------------ */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
+  padding: 0.9rem 0;
+  font: inherit;
+  font-size: 1.05rem;
+  color: #fff;
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+.field::placeholder { color: rgba(255, 255, 255, 0.45); }
+.field:focus { border-bottom-color: #fff; }
+.field-state {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.15rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.3s ease;
+}
+.field-ok { color: #7de2a8; }
+.field-state svg { opacity: 0; transform: scale(0.5); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.field-ok svg { opacity: 1; transform: scale(1); }
+
+/* ------------------------------------------------------------------ */
+/* Theme switch: the new theme is revealed from the point of the click  */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: theme-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    clip-path: circle(0% at var(--vx, 50%) var(--vy, 50%));
+  }
+  @keyframes theme-reveal {
+    to { clip-path: circle(150% at var(--vx, 50%) var(--vy, 50%)); }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll cue                                                          */
+/* ------------------------------------------------------------------ */
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(2.4); opacity: 0; }
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulse-dot 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after { animation: none; }
+  .btn, .btn::before, .btn-arrow { transition: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Typing caret                                                        */
+/* ------------------------------------------------------------------ */
+.type-caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.95em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Where the follower replaces the pointer, hide the system one. Links */
+/* keep a pointer so they still read as clickable.                      */
+/* ------------------------------------------------------------------ */
+html.has-cursor [data-cursor-mode="dot"],
+html.has-cursor [data-cursor-mode="blob"],
+html.has-cursor [data-cursor="Drag"] {
+  cursor: none;
+}
+html.has-cursor [data-cursor-mode="dot"] :is(a, button),
+html.has-cursor [data-cursor-mode="blob"] :is(a, button) {
+  cursor: pointer;
+}
+
+.wf-char {
+  font-variation-settings: "wght" 500, "wdth" 96;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type-caret { animation: none; }
+}

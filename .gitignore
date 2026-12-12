@@ -1,0 +1,28 @@
+# Build output
+dist/
+dist-ssr/
+
+# Dependencies
+node_modules/
+
+# Local environments and secrets. Never commit real SMTP credentials.
+.env
+.env.*
+!.env.example
+*.local
+
+# Hosting
+.vercel/
+.netlify/
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs and scratch files
+*.log
+npm-debug.log*
+shots/
+coverage/

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { COARSE, REDUCED } from "@/lib/env";
 import { ScrollTrigger } from "@/lib/gsap";
 import { lockScroll, startSmoothScroll } from "@/lib/scroll";
 import { Cursor } from "@/components/Cursor";
@@ -33,7 +34,7 @@ const introSeen = () => {
 
 export default function App() {
   const [admin, setAdmin] = useState(isAdminRoute);
-  const [skipIntro] = useState(introSeen);
+  const [skipIntro] = useState(() => COARSE || REDUCED || introSeen());
   const [ready, setReady] = useState(skipIntro);
   const [loaded, setLoaded] = useState(skipIntro);
 

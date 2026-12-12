@@ -1,19 +1,14 @@
-import path from "path";
-import { fileURLToPath } from "url";
+import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
-import { viteSingleFile } from "vite-plugin-singlefile";
+import { defineConfig, loadEnv } from "vite";
+import { seo } from "./seo";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), tailwindcss(), viteSingleFile()],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "src"),
-    },
-  },
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), ["SITE_URL", "VERCEL_ENV"]);
+  const site = env.SITE_URL || "https://unconditional-love-foundation.vercel.app";
+  return {
+    plugins: [react(), tailwindcss(), seo(site, env.VERCEL_ENV === "preview")],
+    resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
+  };
 });

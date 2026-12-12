@@ -291,8 +291,17 @@ export function LensCanvas({ src, alt, ready, focus = 0.5 }: Props) {
     if (ready) bloom.current?.();
   }, [ready]);
 
-  if (fallback) {
-    return <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${focus * 100}% 50%` }} />;
-  }
-  return <canvas ref={canvasRef} role="img" aria-label={alt} className="absolute inset-0 h-full w-full touch-pan-y" />;
+  return (
+    <>
+      <img
+        src={src}
+        alt={alt}
+        crossOrigin={fallback ? undefined : "anonymous"}
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ objectPosition: `${focus * 100}% 50%` }}
+      />
+      {!fallback && <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full touch-pan-y" />}
+    </>
+  );
 }

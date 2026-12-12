@@ -40,11 +40,11 @@ export function Hero({ ready }: { ready: boolean }) {
         return;
       }
       const split = SplitText.create(title, { type: "lines,chars", mask: "lines" });
-      gsap.from(split.chars, { yPercent: 118, duration: 1.3, ease: "power4.out", stagger: 0.035, delay: 0.1 });
+      gsap.from(split.chars, { yPercent: 118, duration: 0.85, ease: "power4.out", stagger: 0.02 });
       gsap.fromTo(
         ".hero-fade",
         { autoAlpha: 0, y: 26 },
-        { autoAlpha: 1, y: 0, duration: 1.1, ease: "power3.out", stagger: 0.12, delay: 0.75 }
+        { autoAlpha: 1, y: 0, duration: 1.1, ease: "power3.out", stagger: 0.12, delay: 0.35 }
       );
     }, root);
     return () => ctx.revert();

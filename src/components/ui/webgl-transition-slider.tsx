@@ -263,6 +263,7 @@ export function WebGLTransitionSlider({ slides, effect = "liquid", intensity = 0
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [index, setIndex] = useState(0);
+  const [nearby, setNearby] = useState(false);
   const [plain, setPlain] = useState(false);
   const [restored, setRestored] = useState(0);
   const engine = useRef<Engine | null>(null);
@@ -271,6 +272,21 @@ export function WebGLTransitionSlider({ slides, effect = "liquid", intensity = 0
     settings.current = { effect, intensity, duration };
   }, [effect, intensity, duration]);
   useEffect(() => {
+    if (!box.current || !("IntersectionObserver" in window)) {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNearby(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "800px" });
+    observer.observe(box.current);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!nearby) return;
     const el = canvas.current;
     if (!el) return;
     const gl = getGL(el);
@@ -391,7 +407,7 @@ export function WebGLTransitionSlider({ slides, effect = "liquid", intensity = 0
       gl.deleteVertexArray(vao);
       gl.deleteProgram(program.program);
     };
-  }, [slides, restored]);
+  }, [slides, restored, nearby]);
   // Drag or swipe across the slider; the ink effect spreads from where the finger went down.
   const start = useRef<{ x: number; origin: [number, number]; w: number } | null>(null);
   const onPointerDown = (e: React.PointerEvent) => {
@@ -413,10 +429,10 @@ export function WebGLTransitionSlider({ slides, effect = "liquid", intensity = 0
   // Changes by itself every `autoplay` seconds, paused while hovered or focused.
   const [paused, setPaused] = useState(false);
   useEffect(() => {
-    if (!autoplay || paused) return;
+    if (!nearby || !autoplay || paused) return;
     const id = window.setInterval(() => go(1), autoplay * 1000);
     return () => window.clearInterval(id);
-  }, [autoplay, paused, go]);
+  }, [nearby, autoplay, paused, go]);
   const slide = slides[index];
   return (
     <div
@@ -437,11 +453,19 @@ export function WebGLTransitionSlider({ slides, effect = "liquid", intensity = 0
       onBlur={() => setPaused(false)}
       className={`relative cursor-grab touch-pan-y overflow-hidden bg-black text-white outline-none select-none active:cursor-grabbing ${className}`}
     >
+      {slides.map((item, i) => (
+        <img
+          key={i}
+          src={item.src}
+          alt={item.alt}
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          crossOrigin={plain ? undefined : "anonymous"}
+          className={`absolute inset-0 h-full w-full object-cover ${i === index ? "" : "hidden"}`}
+        />
+      ))}
       <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full ${plain ? "hidden" : ""}`} />
-      {plain && (
-        // eslint-disable-next-line @next/next/no-img-element -- any picture source, sized by the slider
-        <img src={slide.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 p-6 pb-24 md:flex-row md:items-end md:justify-between md:gap-6 md:p-10 md:pb-32">
         <div aria-live="polite" className="min-w-0">

@@ -1,10 +1,10 @@
 import { Fragment, useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { REDUCED } from "@/lib/env";
-import { useSiteConfig, imageOf } from "@/lib/siteConfig";
+import { useSiteConfig, imageOf, type SiteImage } from "@/lib/siteConfig";
 import { Button } from "@/components/Button";
 
-type Token = string | { img: string };
+type Token = string | SiteImage;
 
 
 /** The statement of purpose. Each word darkens as you scroll through it, like reading by lamplight. */
@@ -14,11 +14,11 @@ export function Statement() {
   const config = useSiteConfig();
   const TOKENS: Token[] = [
     "We are a Tanzanian foundation for people facing hard times.",
-    { img: imageOf(config, "pillA").src },
+    imageOf(config, "pillA"),
     "We care for orphans, widows and elders,",
-    { img: imageOf(config, "pillB").src },
+    imageOf(config, "pillB"),
     "and open doors for young people.",
-    { img: imageOf(config, "pillC").src },
+    imageOf(config, "pillC"),
     "Love is where we start.",
   ];
 
@@ -57,9 +57,11 @@ export function Statement() {
               </Fragment>
             ) : (
               <Fragment key={i}>
-                <span
-                  className="sw sw-pill mx-[0.08em] inline-block h-[0.74em] w-[1.5em] rounded-full bg-cover bg-center align-baseline"
-                  style={{ backgroundImage: `url(${t.img})` }}
+                <img
+                  className="sw sw-pill mx-[0.08em] inline-block h-[0.74em] w-[1.5em] rounded-full object-cover align-baseline"
+                  src={t.src}
+                  alt={t.alt}
+                  loading="lazy"
                   aria-hidden="true"
                 />{" "}
               </Fragment>

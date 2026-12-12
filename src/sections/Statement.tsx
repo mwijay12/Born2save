@@ -40,17 +40,17 @@ export function Statement() {
       <div className="mx-auto max-w-[1400px]">
         <p
           ref={text}
-          className="font-display max-w-[22ch] text-[clamp(1.9rem,6.5vw,6.5rem)] leading-[1.08] font-semibold tracking-[-0.015em] [word-spacing:0.055em] text-pretty text-ink md:max-w-[21ch]"
+          className="font-display max-w-[11.65em] text-[clamp(1.9rem,7.5vw,7.5rem)] leading-[0.99] font-semibold tracking-[-0.04em] text-ink"
         >
           {phrases.map(({ photo, words }) => {
             const [first, ...rest] = words.split(" ");
             return (
               <Fragment key={words}>
                 {/* Keep each photo and its first word on the same line. */}
-                <span className="inline-block whitespace-nowrap">
+                <span className="inline-flex items-baseline whitespace-nowrap">
                   {photo && (
                     <img
-                      className="sw sw-pill mr-[0.22em] inline-block h-[0.74em] w-[1.5em] rounded-full object-cover align-baseline"
+                      className="sw sw-pill mr-[0.22em] shrink-0 h-[0.74em] w-[1.5em] rounded-full object-cover"
                       src={photo.src}
                       alt={photo.alt}
                       loading="lazy"

@@ -21,6 +21,8 @@
 /* ------------------------------------------------------------------ */
 :root {
   --bg: #f4f6fb;
+  --mission: #bf2924;
+  --vision: #0b2e8a;
   --fg: #06112c;
   --card: #ffffff;
   --nav: rgba(255, 255, 255, 0.86);
@@ -29,6 +31,8 @@
 }
 :root[data-theme="dark"] {
   --bg: #050d21;
+  --mission: #ff9189;
+  --vision: #a9c6ff;
   --fg: #eef2fb;
   --card: #0c1730;
   --nav: rgba(8, 17, 38, 0.86);

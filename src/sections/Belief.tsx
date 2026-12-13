@@ -1,3 +1,4 @@
+import { pexelsCors, photoCandidates } from "@/lib/photoDelivery";
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { REDUCED } from "@/lib/env";
@@ -27,6 +28,9 @@ export function Belief() {
         <div className="belief-bg absolute inset-x-0 -top-[8%] h-[116%]">
           <img
             src={image.src}
+            crossOrigin={pexelsCors(image.src)}
+            srcSet={photoCandidates(image.src)}
+            sizes="100vw"
             alt={image.alt}
             loading="lazy"
             decoding="async"

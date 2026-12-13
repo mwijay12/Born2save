@@ -20,6 +20,8 @@ export function LogoMark({ size = 56, tone = "color", className = "" }: LogoProp
     >
       <img
         src="/images/ulf-logo.jpg"
+        srcSet="/images/ulf-logo-small.webp 144w, /images/ulf-logo.jpg 384w"
+        sizes={`${Math.ceil(size * 1.18)}px`}
         alt="Unconditional Love Foundation, Born2SaveLife"
         width={size}
         height={size}
@@ -39,6 +41,7 @@ export function AltrawareLogo({ size = 24, className = "" }: { size?: number; cl
     >
       <img
         src={altrawareLogo}
+        loading="lazy"
         alt="Altraware Technology Ltd"
         width={size}
         height={size}

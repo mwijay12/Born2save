@@ -9,15 +9,12 @@ import { downloadPartnershipPack } from "@/lib/pdf";
 import { AltrawareLogo, HeartMark, LogoMark } from "@/components/Logo";
 import { Scramble, WeightField } from "@/components/TextFx";
 
-/** Echoes the foundation's step-and-repeat event backdrop: the badge and tagline, tiled. */
+/** Echoes the foundation's step-and-repeat event backdrop: tiled decorative hearts. */
 function Backdrop() {
   return (
     <div className="footer-pattern pointer-events-none absolute inset-0 grid grid-cols-3 content-around gap-y-10 overflow-hidden opacity-[0.07] md:grid-cols-6" aria-hidden="true">
       {Array.from({ length: 18 }, (_, i) => (
-        <div key={i} className="flex flex-col items-center gap-2 text-white">
-          <HeartMark mono="#ffffff" className="h-10 w-10 md:h-14 md:w-14" />
-          <span className="font-display text-base font-semibold tracking-[-0.01em]">born2savelife</span>
-        </div>
+        <HeartMark key={i} mono="#ffffff" className="mx-auto h-10 w-10 md:h-14 md:w-14" />
       ))}
     </div>
   );
@@ -75,7 +72,7 @@ export function Footer() {
               </button>
               <a
                 href="#/admin"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[0.9rem] font-medium text-white/45 transition-colors hover:bg-white/5 hover:text-white/80"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[0.9rem] font-medium text-white/65 transition-colors hover:bg-white/5 hover:text-white/80"
               >
                 <Settings2 className="h-4 w-4" aria-hidden="true" /> Admin
               </a>

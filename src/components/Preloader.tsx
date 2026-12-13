@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, SplitText } from "@/lib/gsap";
 import { imageOf, siteStore } from "@/lib/siteConfig";
+import { heroSource } from "@/lib/photoDelivery";
 import { LogoMark } from "./Logo";
 
 // The curtain is an SVG path. Flat at the bottom, then a belly, then gone off the top.
@@ -36,7 +37,7 @@ export function Preloader({ onReveal, onDone }: Props) {
   useEffect(() => {
     let alive = true;
     const assets = Promise.race([
-      Promise.all([document.fonts.ready, loadImage(imageOf(siteStore.snapshot(), "hero").src)]),
+      Promise.all([document.fonts.ready, loadImage(heroSource(imageOf(siteStore.snapshot(), "hero").src))]),
       new Promise((r) => setTimeout(r, 1000)),
     ]);
 

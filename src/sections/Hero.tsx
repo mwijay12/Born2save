@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, SplitText } from "@/lib/gsap";
 import { COARSE, REDUCED } from "@/lib/env";
 import { useSiteConfig, imageOf } from "@/lib/siteConfig";
+import { heroSource } from "@/lib/photoDelivery";
 import { LensCanvas } from "@/components/LensCanvas";
 import { RotatingBadge } from "@/components/RotatingBadge";
 import { Button } from "@/components/Button";
@@ -35,7 +36,7 @@ export function Hero({ ready }: { ready: boolean }) {
     const ctx = gsap.context(() => {
       const title = h1.current!;
       gsap.set(title, { visibility: "visible" });
-      if (REDUCED) {
+      if (REDUCED || COARSE) {
         gsap.set(".hero-fade", { autoAlpha: 1 });
         return;
       }
@@ -53,7 +54,7 @@ export function Hero({ ready }: { ready: boolean }) {
   return (
     <section ref={root} id="top" data-cursor="hide" className="relative isolate min-h-[100svh] w-full overflow-hidden bg-night text-white">
       <LensCanvas
-        src={hero.src}
+        src={heroSource(hero.src)}
         alt={hero.alt}
         ready={ready}
         focus={focus}

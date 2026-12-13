@@ -1,9 +1,11 @@
+import { pexelsCors, photoCandidates } from "@/lib/photoDelivery";
 import { useEffect, useMemo, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { REDUCED } from "@/lib/env";
 
 type Props = {
   src: string;
+  sizes?: string;
   alt: string;
   className?: string;
   cols?: number;
@@ -20,7 +22,7 @@ const palette = ["#0b2e8a", "#0b2e8a", "#071c57", "#0b2e8a", "#e0372f"];
  * A photo hidden behind a grid of brand-coloured tiles (the colours of the foundation's step-and-repeat
  * banner). Tiles drop away at random as it scrolls into view, then the photo drifts gently as you scroll.
  */
-export function MosaicImage({ src, alt, className = "", cols = 6, rows = 8, position = "center", parallax = true, eager }: Props) {
+export function MosaicImage({ src, sizes = "(max-width: 767px) 100vw, min(45vw, 640px)", alt, className = "", cols = 6, rows = 8, position = "center", parallax = true, eager }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
 
   const cells = useMemo(
@@ -65,6 +67,9 @@ export function MosaicImage({ src, alt, className = "", cols = 6, rows = 8, posi
       <div className="mosaic-drift absolute inset-x-0 -top-[7%] h-[114%]">
         <img
           src={src}
+          crossOrigin={pexelsCors(src)}
+          srcSet={photoCandidates(src)}
+          sizes={sizes}
           alt={alt}
           loading={eager ? "eager" : "lazy"}
           decoding="async"

@@ -33,8 +33,8 @@ const AREAS: Area[] = [
     body: "School support and mentoring that help children and young people build skills and confidence.",
     tags: ["Children", "Young people", "Skills"],
     imgKey: "education",
-    tone: "bg-signal text-white",
-    chip: "bg-white/15 ring-1 ring-white/30",
+    tone: "bg-[#bf2924] text-white",
+    chip: "bg-white/8 ring-1 ring-white/30",
     Art: EducationIllustration,
   },
   {

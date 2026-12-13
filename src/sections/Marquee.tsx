@@ -18,6 +18,11 @@ function Row({ words, reverse = false, outline = false, mark }: RowProps) {
     if (!el || REDUCED) return;
     let x = 0;
     let vel = 0;
+    let half = 0;
+    const resize = new ResizeObserver(([entry]) => {
+      half = entry.contentRect.width / 2;
+    });
+    resize.observe(el);
     const setX = gsap.quickSetter(el, "x", "px");
     const setSkew = gsap.quickSetter(el, "skewX", "deg");
     const tick = (_time: number, deltaMs: number) => {
@@ -26,14 +31,22 @@ function Row({ words, reverse = false, outline = false, mark }: RowProps) {
       const speed = 55 + Math.abs(vel) * 18;
       const dir = (reverse ? 1 : -1) * (vel < -0.5 ? -1 : 1);
       x += dir * speed * dt;
-      const half = el.scrollWidth / 2;
+      if (!half) return;
       if (x <= -half) x += half;
       if (x > 0) x -= half;
       setX(x);
       setSkew(-vel * 0.12);
     };
-    gsap.ticker.add(tick);
-    return () => gsap.ticker.remove(tick);
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) gsap.ticker.add(tick);
+      else gsap.ticker.remove(tick);
+    });
+    visibility.observe(el);
+    return () => {
+      visibility.disconnect();
+      resize.disconnect();
+      gsap.ticker.remove(tick);
+    };
   }, [reverse]);
 
   const items = [...words, ...words];

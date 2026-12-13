@@ -1,3 +1,4 @@
+import { pexelsCors } from "@/lib/photoDelivery";
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { COARSE, REDUCED } from "@/lib/env";
@@ -296,7 +297,7 @@ export function LensCanvas({ src, alt, ready, focus = 0.5 }: Props) {
       <img
         src={src}
         alt={alt}
-        crossOrigin={fallback ? undefined : "anonymous"}
+        crossOrigin={fallback ? pexelsCors(src) : "anonymous"}
         fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: `${focus * 100}% 50%` }}

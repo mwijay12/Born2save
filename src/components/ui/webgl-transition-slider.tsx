@@ -1,3 +1,4 @@
+import { pexelsCors } from "@/lib/photoDelivery";
 import { useCallback, useEffect, useRef, useState } from "react";
 /* ---- gl.ts ---- */
 /* The shared WebGL core for the full-screen galleries and sliders: a context, shaders, photos as
@@ -461,7 +462,7 @@ export function WebGLTransitionSlider({ slides, effect = "liquid", intensity = 0
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          crossOrigin={plain ? undefined : "anonymous"}
+          crossOrigin={plain ? pexelsCors(item.src) : "anonymous"}
           className={`absolute inset-0 h-full w-full object-cover ${i === index ? "" : "hidden"}`}
         />
       ))}

@@ -153,6 +153,12 @@ html.is-locked body {
 /* ------------------------------------------------------------------ */
 /* Reveal primitives                                                   */
 /* ------------------------------------------------------------------ */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  #top .mask-text, #top .hero-fade {
+    visibility: visible;
+    opacity: 1;
+  }
+}
 .mask-text {
   visibility: hidden;
 }

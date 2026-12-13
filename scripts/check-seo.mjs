@@ -29,7 +29,15 @@ const images = [...sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m =
 assert.ok(images.includes(ngo.logo));
 assert.ok(images.length > 1, 'No photographs listed');
 assert.equal(new Set(images).size, images.length);
-const photos = [...html.matchAll(/<img src="([^"]+)" alt="[^"]+"/g)];
+const mobile = once(/<template id="mobile-home">([\s\S]+?)<\/template>/g);
+assert.match(mobile, /<h1\b/);
+assert.match(mobile, /Care, schooling and health support/);
+const preload = once(/<link rel="preload" as="image" media="\(max-width: 767px\)" href="([^"]+)"/g);
+assert.ok(mobile.includes(`<img src="${preload}"`), 'Mobile hero must reuse the preload');
+assert.doesNotMatch(html, /<link rel="stylesheet"/);
+assert.match(html, /<style>[^]*?@font-face/);
+const fallback = once(/<noscript>([\s\S]+?)<\/noscript>/g);
+const photos = [...fallback.matchAll(/<img src="([^"]+)" alt="[^"]+"/g)];
 assert.ok(photos.length >= images.length, 'Missing fallback images or alt text');
 for (const [, src] of photos) {
   const url = new URL(src, base);

@@ -1,9 +1,23 @@
 import { useSiteConfig } from "@/lib/siteConfig";
 import { MaskText } from "@/components/MaskText";
 import { Typewriter } from "@/components/TextFx";
-import { WebGLTransitionSlider, type Slide } from "@/components/ui/webgl-transition-slider";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import type { Slide } from "@/components/ui/webgl-transition-slider";
+
+const Slider = lazy(() => import("@/components/ui/webgl-transition-slider"));
 
 export function Moments() {
+  const gallery = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNear(true);
+      observer.disconnect();
+    }, { rootMargin: "1200px" });
+    observer.observe(gallery.current!);
+    return () => observer.disconnect();
+  }, []);
   const config = useSiteConfig();
   const slides: Slide[] = config.gallery
     .filter((g) => g.src)
@@ -22,15 +36,17 @@ export function Moments() {
         </p>
       </div>
 
-      <div data-cursor="Drag">
-        <WebGLTransitionSlider
-          slides={slides.length ? slides : [{ src: config.gallery[0]?.src ?? "", alt: "Moments", title: "Together", caption: "Nobody faces hard times alone." }]}
-          effect="liquid"
-          intensity={0.75}
-          duration={1.15}
-          autoplay={3.6}
-          className="h-[74svh] min-h-[500px] w-full md:h-[84svh]"
-        />
+      <div ref={gallery} data-cursor="Drag" className="h-[74svh] min-h-[500px] w-full md:h-[84svh]">
+        {near && <Suspense fallback={null}>
+          <Slider
+            slides={slides.length ? slides : [{ src: config.gallery[0]?.src ?? "", alt: "Moments", title: "Together", caption: "Nobody faces hard times alone." }]}
+            effect="liquid"
+            intensity={0.75}
+            duration={1.15}
+            autoplay={3.6}
+            className="h-full w-full"
+          />
+        </Suspense>}
       </div>
     </section>
   );

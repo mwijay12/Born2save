@@ -11,7 +11,7 @@ import {
   noiseGLSL,
   planeVertices,
   watchContext,
-} from "@/components/ui/webgl-transition-slider";
+} from "@/lib/gl";
 
 const vertex = `#version 300 es
 in vec2 aPos;
@@ -160,7 +160,7 @@ export function LensCanvas({ src, alt, ready, focus = 0.5 }: Props) {
     };
 
     const photo = loadPhoto(gl, src, () => {
-      gsap.to(S, { loaded: 1, duration: 0.9, ease: "power2.out" });
+      gsap.to(S, { loaded: 1, duration: COARSE ? 0 : 0.9, ease: "power2.out" });
     });
 
     const dprCap = COARSE ? 1.5 : 2;
@@ -250,6 +250,7 @@ export function LensCanvas({ src, alt, ready, focus = 0.5 }: Props) {
       gl.uniform1f(program.u("uFocus"), focus);
       gl.uniform1f(program.u("uLoaded"), S.loaded);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
+      if (COARSE && photo.ready && !canvas.style.opacity) canvas.style.opacity = "1";
     };
 
     // Only spend GPU time while the hero is actually on screen.
@@ -299,10 +300,10 @@ export function LensCanvas({ src, alt, ready, focus = 0.5 }: Props) {
         alt={alt}
         crossOrigin={fallback ? pexelsCors(src) : "anonymous"}
         fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover pointer-coarse:brightness-50"
         style={{ objectPosition: `${focus * 100}% 50%` }}
       />
-      {!fallback && <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full touch-pan-y" />}
+      {!fallback && <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full touch-pan-y pointer-coarse:opacity-0 pointer-coarse:transition-opacity" />}
     </>
   );
 }

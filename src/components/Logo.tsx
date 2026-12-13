@@ -2,6 +2,7 @@ import altrawareLogo from "@/assets/altraware-logo.jpg";
 
 type LogoProps = {
   size?: number;
+  loading?: "eager" | "lazy";
   /** Kept for backwards compatibility with callers on light or dark grounds. */
   tone?: "color" | "white";
   /** Kept for backwards compatibility. */
@@ -10,7 +11,7 @@ type LogoProps = {
 };
 
 /** The official Unconditional Love Foundation (Born2SaveLife) circular badge. */
-export function LogoMark({ size = 56, tone = "color", className = "" }: LogoProps) {
+export function LogoMark({ size = 56, loading, tone = "color", className = "" }: LogoProps) {
   return (
     <span
       style={{ width: size, height: size }}
@@ -20,6 +21,7 @@ export function LogoMark({ size = 56, tone = "color", className = "" }: LogoProp
     >
       <img
         src="/images/ulf-logo.jpg"
+        loading={loading}
         srcSet="/images/ulf-logo-small.webp 144w, /images/ulf-logo.jpg 384w"
         sizes={`${Math.ceil(size * 1.18)}px`}
         alt="Unconditional Love Foundation, Born2SaveLife"

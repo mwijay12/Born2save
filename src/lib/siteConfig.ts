@@ -356,7 +356,7 @@ export const siteStore = {
 };
 
 export function useSiteConfig(): SiteConfig {
-  return useSyncExternalStore(siteStore.subscribe, siteStore.snapshot, siteStore.snapshot);
+  return useSyncExternalStore(siteStore.subscribe, siteStore.snapshot, () => DEFAULT_CONFIG);
 }
 
 /** The image to render for a slot, falling back to the default. */

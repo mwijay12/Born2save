@@ -38,11 +38,10 @@ feel warmer, the answer is a better photograph, not another colour.
 
 ## 3. Type
 
-- **Bricolage Grotesque** for headlines. It is confident and slightly human, with tight spacing at
-  large sizes, and it has a variable weight axis the footer uses.
-- **Instrument Sans** for body text: calm, wide enough to read on a phone in sunlight.
-- **Fraunces** appears only as an editorial accent (the large phone number, "thank you" in the PDF).
-  It is not used for every paragraph; a decorative serif everywhere would look like a wedding site.
+- **Fraunces** for headlines, the opening statement and the foundation’s own words. Medium weight
+  and optical sizing give the larger lines a softer rhythm without adding decorative lettering.
+- **Plus Jakarta Sans** for body copy, navigation, forms and phone numbers. Tabular numerals keep
+  amounts and contact details easy to scan. Both fonts are served locally.
 
 Sizes are deliberately larger than the usual template: body copy is 17–21px, not 13–14px. A donor
 reading on a mid-range Android should not have to pinch. Nothing visible on the page is below 15px.

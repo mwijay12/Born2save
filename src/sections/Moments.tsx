@@ -13,7 +13,7 @@ export function Moments() {
       <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-4 pb-10 md:flex-row md:items-end md:justify-between md:px-10 md:pb-20">
         <MaskText
           as="h2"
-          className="font-display max-w-[12ch] text-[clamp(2.8rem,7.4vw,7rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
+          className="font-display max-w-[12ch] text-[clamp(2.8rem,7.4vw,7rem)] leading-[1.04] font-medium tracking-[-0.03em]"
         >
           Moments that keep us going.
         </MaskText>

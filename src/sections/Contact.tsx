@@ -169,7 +169,7 @@ export function Contact() {
       <div className="mx-auto max-w-[1400px]">
         <MaskText
           as="h2"
-          className="font-display max-w-[13ch] text-[clamp(2.8rem,7.8vw,7.8rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
+          className="font-display max-w-[13ch] text-[clamp(2.8rem,7.8vw,7.8rem)] leading-[1.04] font-medium tracking-[-0.03em]"
         >
           Help us reach one more family.
         </MaskText>
@@ -178,7 +178,7 @@ export function Contact() {
           href={`tel:${digits(org.phone)}`}
           data-cursor="Call"
           aria-label={`Call ${org.phone}`}
-          className="font-serif group mt-12 block w-fit text-[clamp(2.5rem,14vw,10rem)] leading-[0.95] font-normal tracking-[-0.02em] tabular-nums md:mt-20"
+          className="font-sans group mt-12 block w-fit text-[clamp(2rem,12vw,10rem)] leading-[1.2] font-medium tracking-[-0.02em] tabular-nums md:mt-20"
         >
           <span className="bg-gradient-to-r from-white to-white bg-[length:0%_0.06em] bg-left-bottom bg-no-repeat transition-[background-size] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[length:100%_0.06em]">
             {org.phone}

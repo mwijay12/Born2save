@@ -40,7 +40,7 @@ export function Statement() {
       <div className="mx-auto max-w-[1400px]">
         <p
           ref={text}
-          className="font-display max-w-[11.65em] text-[clamp(1.9rem,7.5vw,7.5rem)] leading-[0.99] font-semibold tracking-[-0.04em] text-ink"
+          className="font-display max-w-[13.5em] text-[clamp(1.85rem,6.6vw,6.5rem)] leading-[1.12] font-medium tracking-[-0.012em] text-ink"
         >
           {phrases.map(({ photo, words }) => {
             const [first, ...rest] = words.split(" ");

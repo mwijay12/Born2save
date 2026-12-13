@@ -121,7 +121,7 @@ export function Nav({ ready }: { ready: boolean }) {
             aria-label="Unconditional Love Foundation, back to top"
           >
             <LogoMark size={42} />
-            <span className="font-display hidden text-[0.95rem] leading-none font-semibold tracking-[-0.02em] text-ink sm:block">
+            <span className="font-sans hidden text-[0.95rem] leading-none font-semibold tracking-[-0.02em] text-ink sm:block">
               Unconditional Love Foundation
             </span>
           </a>
@@ -197,7 +197,7 @@ export function Nav({ ready }: { ready: boolean }) {
                   e.preventDefault();
                   go(l.href);
                 }}
-                className="menu-item font-display block py-1 text-[clamp(3rem,15vw,5rem)] leading-[1.02] font-semibold tracking-[-0.04em]"
+                className="menu-item font-sans block py-1 text-[clamp(3rem,15vw,5rem)] leading-[1.02] font-semibold tracking-[-0.04em]"
               >
                 {l.label}
               </a>

@@ -92,7 +92,7 @@ export function Footer() {
                       e.preventDefault();
                       goTo(l.href);
                     }}
-                    className="font-display inline-block py-1 text-[1.6rem] font-medium tracking-[-0.02em] text-white/85 transition-colors hover:text-white"
+                    className="font-sans inline-block py-1 text-[1.6rem] font-medium tracking-[-0.02em] text-white/85 transition-colors hover:text-white"
                   >
                     <Scramble text={l.label} />
                   </a>
@@ -102,7 +102,7 @@ export function Footer() {
           </nav>
 
           <div className="md:col-span-3">
-            <a href={`tel:${digits(org.phone)}`} className="font-display text-[1.6rem] font-medium tracking-[-0.02em] tabular-nums hover:text-[#ff8f86]">
+            <a href={`tel:${digits(org.phone)}`} className="font-sans text-[1.6rem] font-medium tracking-[-0.02em] tabular-nums hover:text-[#ff8f86]">
               {org.phone}
             </a>
             {org.email && (
@@ -115,7 +115,7 @@ export function Footer() {
         </div>
 
         <div className="overflow-hidden pt-20 md:pt-28">
-          <p className="footer-word font-display text-[clamp(3rem,15vw,13rem)] leading-[0.85] tracking-[-0.04em] whitespace-nowrap text-white/90">
+          <p className="footer-word font-display text-[clamp(2rem,12.8vw,12.5rem)] leading-[1.06] tracking-[-0.04em] whitespace-nowrap text-white/90">
             <WeightField text="Born2SaveLife" />
           </p>
         </div>

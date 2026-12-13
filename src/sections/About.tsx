@@ -12,20 +12,20 @@ export function About() {
       <div className="mx-auto grid max-w-[1400px] gap-24 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7 lg:pr-12">
           <div className="border-t border-ink/15 pt-6 md:pt-8">
-            <Scramble as="h2" text="Our vision" hover={false} className="font-display block text-[1.6rem] font-semibold tracking-[-0.02em] text-ulf md:text-[2rem]" />
+            <Scramble as="h2" text="Our vision" hover={false} className="font-sans block text-[1.3rem] font-semibold tracking-[-0.02em] text-ulf md:text-[1.5rem]" />
             <MaskText
               as="p"
-              className="font-display mt-6 text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.1] font-medium tracking-[-0.03em]"
+              className="font-display mt-6 text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.18] font-medium tracking-[-0.03em]"
             >
               A caring, self-reliant society where everyone lives with dignity, hope and purpose.
             </MaskText>
           </div>
 
           <div className="mt-16 border-t border-ink/15 pt-6 md:mt-28 md:pt-8">
-            <Scramble as="h2" text="Our mission" hover={false} className="font-display block text-[1.6rem] font-semibold tracking-[-0.02em] text-signal md:text-[2rem]" />
+            <Scramble as="h2" text="Our mission" hover={false} className="font-sans block text-[1.3rem] font-semibold tracking-[-0.02em] text-signal md:text-[1.5rem]" />
             <MaskText
               as="p"
-              className="font-display mt-6 text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.1] font-medium tracking-[-0.03em]"
+              className="font-display mt-6 text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.18] font-medium tracking-[-0.03em]"
             >
               We bring aid, education and health care to vulnerable communities, nurture young talent, and help young people and women earn a steady income.
             </MaskText>

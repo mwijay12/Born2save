@@ -44,7 +44,7 @@ export function Belief() {
       <div className="mx-auto max-w-[1400px]">
         <MaskText
           as="blockquote"
-          className="font-display max-w-[13ch] text-[clamp(2.8rem,8.4vw,8.4rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-balance text-white"
+          className="font-display max-w-[13ch] text-[clamp(2.8rem,8.4vw,8.4rem)] leading-[1.04] font-medium tracking-[-0.03em] text-balance text-white"
         >
           Everyone deserves dignity, hope and purpose.
         </MaskText>

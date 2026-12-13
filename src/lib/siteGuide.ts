@@ -22,7 +22,7 @@ export const PRINCIPLES = [
   },
   {
     title: "Large type is not decoration; it is access.",
-    body: "Body copy is 17–21px, not 13–14px. Nothing visible is under 15px. A donor on a mid-range Android in daylight should read this without pinching. Bricolage Grotesque carries confidence; Instrument Sans carries the reading; Fraunces is an occasional accent, not a costume.",
+    body: "Body copy is 17–21px, not 13–14px. Nothing visible is under 15px. A donor on a mid-range Android in daylight should read this without pinching. Fraunces gives the headlines and stories a personal voice. Plus Jakarta Sans keeps paragraphs, navigation and phone numbers easy to read.",
   },
   {
     title: "One memorable moment, not twelve.",

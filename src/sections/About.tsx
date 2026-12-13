@@ -12,7 +12,7 @@ export function About() {
       <div className="mx-auto grid max-w-[1400px] gap-24 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7 lg:pr-12">
           <div className="border-t border-ink/15 pt-6 md:pt-8">
-            <Scramble as="h2" text="Our vision" hover={false} className="font-sans block text-[1.3rem] font-semibold tracking-[-0.02em] text-ulf md:text-[1.5rem]" />
+            <Scramble as="h2" text="Our vision" hover={false} className="font-sans block text-[1.3rem] font-semibold tracking-[-0.02em] text-[var(--vision)] md:text-[1.5rem]" />
             <MaskText
               as="p"
               className="font-display mt-6 text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.18] font-medium tracking-[-0.03em]"
@@ -22,7 +22,7 @@ export function About() {
           </div>
 
           <div className="mt-16 border-t border-ink/15 pt-6 md:mt-28 md:pt-8">
-            <Scramble as="h2" text="Our mission" hover={false} className="font-sans block text-[1.3rem] font-semibold tracking-[-0.02em] text-signal md:text-[1.5rem]" />
+            <Scramble as="h2" text="Our mission" hover={false} className="font-sans block text-[1.3rem] font-semibold tracking-[-0.02em] text-[var(--mission)] md:text-[1.5rem]" />
             <MaskText
               as="p"
               className="font-display mt-6 text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.18] font-medium tracking-[-0.03em]"
@@ -36,6 +36,7 @@ export function About() {
           <div className="relative mx-auto max-w-[30rem] lg:mr-0 lg:ml-auto">
             <MosaicImage
               src={main.src}
+              sizes="min(100vw, 480px)"
               alt={main.alt}
               className="aspect-[4/5] w-full rounded-t-full"
               cols={7}
@@ -45,6 +46,7 @@ export function About() {
             <div className="absolute -bottom-12 -left-3 w-[44%] md:-bottom-16 md:-left-16">
               <MosaicImage
                 src={small.src}
+                sizes="min(44vw, 212px)"
                 alt={small.alt}
                 className="aspect-square w-full rounded-full border-[6px] border-paper"
                 cols={4}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, Moon, Phone, Sun, X } from "lucide-react";
 import { gsap } from "@/lib/gsap";
+import { COARSE, REDUCED } from "@/lib/env";
 import { goTo, goTop, lockScroll } from "@/lib/scroll";
 import { toggleTheme } from "@/lib/theme";
 import { NAV_LINKS } from "@/lib/content";
@@ -27,12 +28,12 @@ export function Nav({ ready }: { ready: boolean }) {
 
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === "dark");
-    gsap.set(bar.current, { yPercent: -170 });
+    if (!COARSE && !REDUCED) gsap.set(bar.current, { yPercent: -170 });
   }, []);
 
   useEffect(() => {
     if (!ready) return;
-    gsap.to(bar.current, { yPercent: 0, duration: 1.1, ease: "power4.out", delay: 0.35 });
+    if (!COARSE && !REDUCED) gsap.to(bar.current, { yPercent: 0, duration: 1.1, ease: "power4.out", delay: 0.35 });
 
     let last = window.scrollY;
     let hidden = false;
@@ -184,7 +185,7 @@ export function Nav({ ready }: { ready: boolean }) {
       <div
         id="mobile-menu"
         ref={menu}
-        className="fixed inset-0 z-[90] flex flex-col justify-between bg-ulf px-6 pt-28 pb-8 text-white md:hidden"
+        className="invisible fixed inset-0 z-[90] flex flex-col justify-between bg-ulf px-6 pt-28 pb-8 text-white md:hidden"
         aria-hidden={!open}
         {...(!open ? { inert: true } : {})}
       >

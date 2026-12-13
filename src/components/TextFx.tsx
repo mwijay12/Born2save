@@ -138,9 +138,11 @@ export function WeightField({ text, className = "" }: WeightFieldProps) {
     const current = letters.map(() => 500);
     const tick = (time: number) => {
       if (!visible) return;
+      // Read positions together before font weight changes invalidate layout.
+      const rects = COARSE || px < -9000 ? null : letters.map(l => l.getBoundingClientRect());
       letters.forEach((l, i) => {
-        const r = l.getBoundingClientRect();
-        const d = Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py);
+        const r = rects?.[i];
+        const d = r ? Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py) : Infinity;
         const near = Math.max(0, 1 - d / 420);
         const wave = (Math.sin(time * 1.6 - i * 0.55) + 1) / 2;
         const target = COARSE || px < -9000 ? 380 + wave * 400 : 330 + near * 470;
@@ -158,7 +160,8 @@ export function WeightField({ text, className = "" }: WeightFieldProps) {
   }, [text]);
 
   return (
-    <span ref={host} className={className} aria-label={text}>
+    <span ref={host} className={className}>
+      <span className="sr-only">{text}</span>
       {Array.from(text).map((c, i) => (
         <span key={i} aria-hidden="true" className="wf-char inline-block">
           {c === " " ? "\u00A0" : c}

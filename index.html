@@ -24,7 +24,10 @@
     <meta name="twitter:image" content="__CARD__" />
     <meta name="twitter:image:alt" content="__CARD_ALT__" />
     <link rel="icon" href="/favicon.png" />
-    <link rel="preload" as="image" href="__HERO__" crossorigin fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-standard-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2" />
+    <link rel="preload" as="image" media="__COMPACT_QUERY__" href="__COMPACT_HERO__" crossorigin fetchpriority="high" />
+    <link rel="preload" as="image" media="not all and __COMPACT_QUERY__" href="__HERO__" crossorigin fetchpriority="high" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

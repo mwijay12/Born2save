@@ -28,6 +28,8 @@ export function MaskText({ as: Tag = "h2", children, className = "", stagger = 0
     const ctx = gsap.context(() => {
       SplitText.create(el, {
         type: "lines",
+        tag: "span",
+        aria: "none",
         mask: "lines",
         autoSplit: true,
         onSplit(self) {

@@ -1,3 +1,4 @@
+import { compactHeroQuery, heroSource } from './src/lib/photoDelivery';
 import type { Plugin } from 'vite';
 import { DEFAULT_CONFIG, IMAGE_SLOTS, imageOf } from './src/lib/siteConfig';
 
@@ -34,9 +35,11 @@ ${[...images].map(src => `    <image:image><image:loc>${escape(src)}</image:loc>
         .replace(/__CARD__/g, escape(absolute(social.src)))
         .replace(/__CARD_ALT__/g, escape(social.alt))
         .replace('__HERO__', escape(hero.src))
+        .replace('__COMPACT_HERO__', escape(heroSource(hero.src, true)))
+        .replace(/__COMPACT_QUERY__/g, compactHeroQuery)
         .replace('__ROBOTS__', preview ? 'noindex, follow' : 'index, follow, max-image-preview:large')
         .replace('<!-- photos -->', () => photos.map(({ src, alt }) =>
-          `<img src="${escape(src)}" alt="${escape(alt)}" loading="lazy" width="600" style="max-width:100%;height:auto;margin:1rem auto">`
+          `<img src="${escape(src)}" alt="${escape(alt)}" crossorigin="anonymous" loading="lazy" width="600" style="max-width:100%;height:auto;margin:1rem auto">`
         ).join('\n'));
     },
     generateBundle() {

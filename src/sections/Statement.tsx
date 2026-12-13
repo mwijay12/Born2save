@@ -1,3 +1,4 @@
+import { pexelsCors, photoCandidates } from "@/lib/photoDelivery";
 import { Fragment, useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { REDUCED } from "@/lib/env";
@@ -52,6 +53,9 @@ export function Statement() {
                     <img
                       className="sw sw-pill mr-[0.22em] shrink-0 h-[0.74em] w-[1.5em] rounded-full object-cover"
                       src={photo.src}
+                      crossOrigin={pexelsCors(photo.src)}
+                      srcSet={photoCandidates(photo.src)}
+                      sizes="clamp(45px, 10vw, 156px)"
                       alt={photo.alt}
                       loading="lazy"
                       aria-hidden="true"

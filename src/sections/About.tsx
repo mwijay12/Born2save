@@ -36,7 +36,7 @@ export function About() {
           <div className="relative mx-auto max-w-[30rem] lg:mr-0 lg:ml-auto">
             <MosaicImage
               src={main.src}
-              sizes="min(100vw, 480px)"
+              sizes="min(calc(100vw - 32px), 480px)"
               alt={main.alt}
               className="aspect-[4/5] w-full rounded-t-full"
               cols={7}

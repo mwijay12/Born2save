@@ -4,7 +4,7 @@ export function pexelsCors(src: string) {
   return src.startsWith('https://images.pexels.com/') ? 'anonymous' : undefined;
 }
 
-export function smallerPhoto(src: string, width: number) {
+export function smallerPhoto(src: string, width: number, quality = 72) {
   if (!pexelsCors(src)) return src;
   const url = new URL(src);
   const original = Number(url.searchParams.get('w'));
@@ -12,7 +12,7 @@ export function smallerPhoto(src: string, width: number) {
   if (!height || original <= width) return src;
   url.searchParams.set('w', String(width));
   url.searchParams.set('h', String(Math.round(height * width / original)));
-  url.searchParams.set('q', '72');
+  url.searchParams.set('q', String(quality));
   return url.href;
 }
 
@@ -27,6 +27,6 @@ export function photoCandidates(src: string) {
 
 // The HTML preload, intro, visible image and WebGL texture must agree.
 export const compactHeroQuery = '(max-width: 767px)';
-export function heroSource(src: string, compact = window.matchMedia(compactHeroQuery).matches) {
-  return compact ? smallerPhoto(src, 1440) : src;
+export function heroSource(src: string, compact = typeof window === "undefined" || window.matchMedia(compactHeroQuery).matches) {
+  return compact ? smallerPhoto(src, 1440, 55) : src;
 }

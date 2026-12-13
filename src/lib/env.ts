@@ -4,4 +4,4 @@ const mq = (query: string) => typeof window !== "undefined" && window.matchMedia
 export const REDUCED = mq("(prefers-reduced-motion: reduce)");
 
 /** The primary input is a finger, not a mouse. */
-export const COARSE = mq("(pointer: coarse)");
+export const COARSE = import.meta.env.SSR || mq("(pointer: coarse)");

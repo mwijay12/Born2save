@@ -5,7 +5,6 @@ import { REDUCED } from "@/lib/env";
 import { goTo, goTop } from "@/lib/scroll";
 import { NAV_LINKS } from "@/lib/content";
 import { useSiteConfig, digits } from "@/lib/siteConfig";
-import { downloadPartnershipPack } from "@/lib/pdf";
 import { AltrawareLogo, HeartMark, LogoMark } from "@/components/Logo";
 import { Scramble, WeightField } from "@/components/TextFx";
 
@@ -46,7 +45,7 @@ export function Footer() {
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-6">
             <div className="flex items-center gap-4">
-              <LogoMark size={72} tone="white" cavity="#06112c" />
+              <LogoMark loading="lazy" size={72} tone="white" cavity="#06112c" />
               <p className="font-display text-[1.7rem] leading-[1.02] font-semibold tracking-[-0.02em]">
                 Unconditional Love
                 <span className="block text-[1.1rem] font-medium text-white/60">Foundation</span>
@@ -61,7 +60,8 @@ export function Footer() {
                 disabled={busy}
                 onClick={() => {
                   setBusy(true);
-                  void downloadPartnershipPack(config)
+                  void import("@/lib/pdf")
+                    .then(({ downloadPartnershipPack }) => downloadPartnershipPack(config))
                     .catch(() => undefined)
                     .finally(() => setBusy(false));
                 }}

@@ -32,7 +32,10 @@ const introSeen = () => {
   }
 };
 
-export default function App() {
+export default function App({ prerendered = false }: { prerendered?: boolean }) {
+  // Keep the first client tree identical to the static mobile header and hero.
+  const [shell, setShell] = useState(prerendered);
+  useEffect(() => { if (prerendered) setShell(false); }, [prerendered]);
   const [admin, setAdmin] = useState(isAdminRoute);
   const [skipIntro] = useState(() => COARSE || REDUCED || introSeen());
   const [ready, setReady] = useState(skipIntro);
@@ -51,15 +54,17 @@ export default function App() {
       document.documentElement.classList.remove("is-locked");
       return;
     }
+    if (shell) return;
     const stop = startSmoothScroll();
     if (skipIntro) {
-      window.scrollTo(0, 0);
+      // Also honour a link tapped while the HTML was visible before hydration.
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
     } else {
       lockScroll(true);
       window.scrollTo(0, 0);
     }
     return stop;
-  }, [admin, skipIntro]);
+  }, [admin, skipIntro, shell]);
 
   const onReveal = useCallback(() => setReady(true), []);
 
@@ -75,8 +80,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
-  }, []);
+    if (!shell && !admin) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }, [shell, admin]);
 
   if (admin) {
     return (
@@ -95,26 +100,28 @@ export default function App() {
       <Cursor />
       {!loaded && <Preloader onReveal={onReveal} onDone={onDone} />}
       <Nav ready={ready} />
-      <SideScrollbar ready={ready} />
+      {!shell && <SideScrollbar ready={ready} />}
       <main>
         <Hero ready={ready} />
         <SectionWave overlap from="#06112c" to="var(--bg)" accent="rgba(143, 179, 232, 0.35)" variant="swell" />
-        <Statement />
-        <SectionWave from="var(--bg)" to="#0b2e8a" accent="rgba(143, 179, 232, 0.3)" variant="dip" />
-        <Marquee />
-        <SectionWave from="#0b2e8a" to="var(--bg)" accent="rgba(143, 179, 232, 0.28)" variant="crest" />
-        <About />
-        <Focus />
-        <SectionWave from="var(--bg)" to="#06112c" accent="rgba(143, 179, 232, 0.22)" variant="swell" />
-        <Moments />
-        <SectionWave from="#06112c" to="#071c57" accent="rgba(143, 179, 232, 0.24)" variant="dip" overlap blend />
-        <Belief />
-        <SectionWave overlap from="#071c57" to="#0b2e8a" accent="rgba(143, 179, 232, 0.3)" variant="crest" />
-        <Contact />
-        <SectionWave from="#0b2e8a" to="#06112c" accent="rgba(143, 179, 232, 0.22)" variant="dip" />
+        {!shell && <>
+          <Statement />
+          <SectionWave from="var(--bg)" to="#0b2e8a" accent="rgba(143, 179, 232, 0.3)" variant="dip" />
+          <Marquee />
+          <SectionWave from="#0b2e8a" to="var(--bg)" accent="rgba(143, 179, 232, 0.28)" variant="crest" />
+          <About />
+          <Focus />
+          <SectionWave from="var(--bg)" to="#06112c" accent="rgba(143, 179, 232, 0.22)" variant="swell" />
+          <Moments />
+          <SectionWave from="#06112c" to="#071c57" accent="rgba(143, 179, 232, 0.24)" variant="dip" overlap blend />
+          <Belief />
+          <SectionWave overlap from="#071c57" to="#0b2e8a" accent="rgba(143, 179, 232, 0.3)" variant="crest" />
+          <Contact />
+          <SectionWave from="#0b2e8a" to="#06112c" accent="rgba(143, 179, 232, 0.22)" variant="dip" />
+        </>}
       </main>
-      <Footer />
-      <MobileBar ready={ready} />
+      {!shell && <Footer />}
+      {!shell && <MobileBar ready={ready} />}
     </>
   );
 }

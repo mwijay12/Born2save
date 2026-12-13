@@ -81,7 +81,7 @@ export function Hero({ ready }: { ready: boolean }) {
         <div>
           <h1
             ref={h1}
-            className="mask-text font-display text-[clamp(2.95rem,min(12.5vw,13.5svh),12.5rem)] leading-[0.88] font-semibold tracking-[-0.024em]"
+            className="mask-text font-display text-[clamp(2.3rem,min(12vw,13svh),12.5rem)] leading-[1] font-medium tracking-[-0.035em]"
           >
             <span className="block">Love without</span>
             <span className="block">conditions.</span>
@@ -89,7 +89,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
           <div className="mt-6 flex flex-col gap-7 md:mt-10 md:flex-row md:items-end md:justify-between">
             <div className="hero-fade max-w-[34rem]">
-              <p className="font-display text-[clamp(1.45rem,2.4vw,2rem)] leading-[1.15] font-semibold tracking-[-0.025em]">
+              <p className="font-sans text-[clamp(1.25rem,2.2vw,2rem)] leading-[1.3] font-semibold tracking-[-0.025em]">
                 We stand with{" "}
                 <Typewriter
                   phrases={["orphans.", "widows.", "elders.", "young people.", "women building a future."]}

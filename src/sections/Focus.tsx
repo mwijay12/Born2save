@@ -94,11 +94,11 @@ export function Focus() {
         <div className="flex flex-col gap-6 px-1 pt-6 pb-12 md:flex-row md:items-end md:justify-between md:px-4 md:pb-24">
           <MaskText
             as="h2"
-            className="font-display max-w-[12ch] text-[clamp(2.8rem,7.4vw,7rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
+            className="font-display max-w-[12ch] text-[clamp(2.8rem,7.4vw,7rem)] leading-[1.04] font-medium tracking-[-0.03em]"
           >
             Three ways we help.
           </MaskText>
-          <p className="max-w-[26rem] text-[1.2rem] leading-[1.55] text-ink/75 md:text-[1.3rem]">
+          <p className="max-w-[26rem] text-[1.2rem] leading-[1.6] text-ink/75 md:text-[1.3rem]">
             Someone to lean on, a chance to learn, and the health to keep going.
           </p>
         </div>
@@ -116,17 +116,17 @@ export function Focus() {
               className={`panel-inner relative flex h-[calc(100svh-7.5rem)] max-h-[820px] min-h-[500px] origin-top flex-col gap-4 overflow-hidden rounded-[2rem] p-5 md:flex-row md:gap-10 md:rounded-[2.75rem] md:p-10 ${a.tone}`}
             >
               <div className="flex flex-col gap-4 md:w-[56%] md:justify-between md:gap-0">
-                <div className="flex items-start justify-between gap-4">
+                <div className="@container flex items-start justify-between gap-4">
                   <h3
                     id={`area-${a.id}`}
-                    className="font-display max-w-[9ch] text-[clamp(2.5rem,6.2vw,6rem)] leading-[0.92] font-semibold tracking-[-0.035em]"
+                    className="font-display max-w-[7em] text-[min(10cqw,5rem)] leading-[1.05] font-medium tracking-[-0.035em]"
                   >
                     {a.title}
                   </h3>
-                  <a.Art className="h-auto w-24 shrink-0 opacity-90 md:w-60 lg:w-72" />
+                  <a.Art className="h-auto w-[24%] shrink-0 opacity-90" />
                 </div>
                 <div>
-                  <p className="max-w-[28rem] text-[1.15rem] leading-[1.55] opacity-90 md:text-[1.3rem]">{a.body}</p>
+                  <p className="max-w-[28rem] text-[1.15rem] leading-[1.6] opacity-90 md:text-[1.3rem]">{a.body}</p>
                   <ul className="mt-4 flex flex-wrap gap-2 md:mt-6">
                     {a.tags.map((t) => (
                       <li key={t} className={`rounded-full px-4 py-2 text-[1rem] font-medium ${a.chip}`}>

@@ -1,16 +1,10 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Bricolage Grotesque";
+  font-family: "Plus Jakarta Sans";
   font-weight: 200 800;
   font-display: swap;
-  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Instrument Sans";
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  src: url("@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "Fraunces";
@@ -43,8 +37,8 @@
 }
 
 @theme inline {
-  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --color-paper: var(--bg);
   --color-ink: var(--fg);
@@ -69,6 +63,7 @@ html::-webkit-scrollbar {
 
 body {
   font-family: var(--font-sans);
+  line-height: 1.6;
   background: var(--bg);
   color: var(--fg);
   overflow-x: clip;
@@ -79,7 +74,6 @@ body {
 
 .font-display {
   font-family: var(--font-display);
-  font-stretch: 94%;
   font-optical-sizing: auto;
 }
 
@@ -87,6 +81,10 @@ body {
   font-family: var(--font-serif);
   font-optical-sizing: auto;
   font-variation-settings: "opsz" 120;
+}
+
+a[href^="tel:"], input[type="number"], input[type="tel"] {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
@@ -340,7 +338,7 @@ html.has-cursor [data-cursor-mode="blob"] :is(a, button) {
 }
 
 .wf-char {
-  font-variation-settings: "wght" 500, "wdth" 96;
+  font-weight: 500;
   transition: none;
 }
 

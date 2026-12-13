@@ -113,7 +113,6 @@ export function Scramble({ text, as: Tag = "span", className = "", hover = true,
 /* ------------------------------------------------------------------ */
 /* WeightField: a line of variable type whose letters swell toward the */
 /* pointer. With no pointer (phones), a slow wave runs through it.     */
-/* Bricolage Grotesque has weight 300-800 and width 75-100 axes.       */
 /* ------------------------------------------------------------------ */
 type WeightFieldProps = { text: string; className?: string };
 
@@ -147,7 +146,7 @@ export function WeightField({ text, className = "" }: WeightFieldProps) {
         const target = COARSE || px < -9000 ? 380 + wave * 400 : 330 + near * 470;
         current[i] += (target - current[i]) * 0.12;
         const w = current[i];
-        l.style.fontVariationSettings = `"wght" ${w.toFixed(0)}, "wdth" ${(100 - (w - 300) / 500 * 20).toFixed(1)}`;
+        l.style.fontWeight = w.toFixed(0);
       });
     };
     gsap.ticker.add(tick);

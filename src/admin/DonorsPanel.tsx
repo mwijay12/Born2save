@@ -308,7 +308,7 @@ function StatCard({ label, value, note, wide = false }: { label: string; value: 
   return (
     <div className={`rounded-2xl border border-ink/10 bg-white/70 p-4 ${wide ? "sm:col-span-2 lg:col-span-1" : ""}`}>
       <p className="text-[0.78rem] font-semibold tracking-[0.1em] text-ink/45 uppercase">{label}</p>
-      <p className="font-display mt-1.5 text-[1.55rem] leading-none font-semibold tracking-[-0.025em] text-ink">{value}</p>
+      <p className="font-sans tabular-nums mt-1.5 text-[1.55rem] leading-none font-semibold tracking-[-0.025em] text-ink">{value}</p>
       <p className="mt-2 text-[0.8rem] leading-snug text-ink/50">{note}</p>
     </div>
   );

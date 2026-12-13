@@ -37,7 +37,7 @@ export function RotatingBadge({ size = 148, className = "", target = "#story" }:
         <defs>
           <path id={id} d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
         </defs>
-        <text fill="currentColor" fontFamily="Bricolage Grotesque, sans-serif" fontWeight="600" fontSize="19.5">
+        <text fill="currentColor" className="font-sans" fontWeight="600" fontSize="17">
           <textPath href={`#${id}`} textLength="458" lengthAdjust="spacing">
             Born2SaveLife · Born2SaveLife · Born2SaveLife ·
           </textPath>
